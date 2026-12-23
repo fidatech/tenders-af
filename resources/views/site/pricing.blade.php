@@ -47,7 +47,7 @@
             <div class="plan {{ $loop->index === 1 ? 'best' : '' }}">
                 <h3>{{ $plan->name }}</h3>
                 <div class="price">{{ number_format((float) $plan->price) }} <small>{{ $plan->currency }} a month</small></div>
-                <div class="year">@if ($yearly->has($plan->name))or {{ number_format((float) $yearly[$plan->name]->price) }} {{ $plan->currency }} a year@else&nbsp;@endif</div>
+                <div class="year">@if ($yearly->has($plan->name))or {{ number_format((float) $yearly[$plan->name]->price) }} {{ $plan->currency }} a year @else &nbsp; @endif</div>
                 <ul>@foreach ($plan->features() as $feature)<li>{{ $feature }}</li>@endforeach</ul>
                 @if ($signup)<a class="btn {{ $loop->index === 1 ? 'btn-green' : 'btn-ink' }}" href="{{ route('register') }}">Start with {{ $plan->name }}</a>@endif
             </div>

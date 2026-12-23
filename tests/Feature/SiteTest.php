@@ -66,6 +66,12 @@ class SiteTest extends TestCase
         $this->get('/tenders')->assertOk()->assertDontSee($tender->title);
     }
 
+    public function test_the_footer_style_does_not_reach_the_tag_row_of_a_tender_card(): void
+    {
+        // both use the class "foot"; the dark footer must only match the <footer> element
+        $this->assertDoesNotMatchRegularExpression('/^\s*\.foot(\s|:|\{)/m', file_get_contents(public_path('css/site.css')));
+    }
+
     public function test_the_pricing_page_shows_afn_prices_first_and_usd_prices_on_request(): void
     {
         Plan::create(['name' => 'Free', 'price' => 0, 'currency' => 'AFN', 'interval' => 'lifetime']);
@@ -74,6 +80,8 @@ class SiteTest extends TestCase
 
         $this->get('/pricing')->assertOk()->assertSee('2,000 <small>AFN a month</small>', false)->assertDontSee('29 <small>USD a month</small>', false);
         $this->get('/pricing?currency=USD')->assertOk()->assertSee('29 <small>USD a month</small>', false)->assertDontSee('2,000 <small>AFN a month</small>', false);
+        Plan::create(['name' => 'Pro', 'price' => 20000, 'currency' => 'AFN', 'interval' => 'yearly']);
+        $this->get('/pricing')->assertSee('or 20,000 AFN a year')->assertDontSee('@else', false)->assertDontSee('@endif', false);
         $this->get('/pricing')->assertSee('Why companies choose')->assertSee('Plans start at 2,000 AFN a month');
     }
 
