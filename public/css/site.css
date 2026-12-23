@@ -306,10 +306,10 @@ details.qa p { margin-top: 10px; color: var(--muted); max-width: 760px; }
 .note { background: #E3F4EA; color: #0A5A31; border-radius: 14px; padding: 14px 16px; font-weight: 600; }
 
 /* ---------------------------------------------------------------------- footer */
-.foot { background: radial-gradient(700px 360px at 100% 0%, rgba(193,18,31,.22), rgba(193,18,31,0) 65%), linear-gradient(160deg, #060B08 0%, #0A2318 70%, #0B3B24 100%); color: #D5E4DB; position: relative; overflow: hidden; margin-top: 40px; }
-.foot::before { content: ""; position: absolute; inset: 0; background: var(--lattice); -webkit-mask-image: linear-gradient(100deg, rgba(0,0,0,0) 30%, #000 90%); mask-image: linear-gradient(100deg, rgba(0,0,0,0) 30%, #000 90%); pointer-events: none; }
-.foot > * { position: relative; }
-.foot h2 { font: 600 13px var(--body); letter-spacing: 1px; text-transform: uppercase; color: #fff; margin-bottom: 10px; }
+footer.foot { background: radial-gradient(700px 360px at 100% 0%, rgba(193,18,31,.22), rgba(193,18,31,0) 65%), linear-gradient(160deg, #060B08 0%, #0A2318 70%, #0B3B24 100%); color: #D5E4DB; position: relative; overflow: hidden; margin-top: 40px; }
+footer.foot::before { content: ""; position: absolute; inset: 0; background: var(--lattice); -webkit-mask-image: linear-gradient(100deg, rgba(0,0,0,0) 30%, #000 90%); mask-image: linear-gradient(100deg, rgba(0,0,0,0) 30%, #000 90%); pointer-events: none; }
+footer.foot > * { position: relative; }
+footer.foot h2 { font: 600 13px var(--body); letter-spacing: 1px; text-transform: uppercase; color: #fff; margin-bottom: 10px; }
 
 @media (max-width: 640px) {
     .wrap { padding: 0 16px; }
@@ -669,7 +669,7 @@ a.side-card.tl:hover { color: #fff; border-color: rgba(255,255,255,.4); }
     .top-actions { flex: 0 0 auto; gap: 8px; }
     .top-actions .plain { display: none; }
     .top-actions .btn-sm { padding: 9px 14px; font-size: 13.5px; box-shadow: none; }
-    .foot { padding-bottom: 8px; }
+    footer.foot { padding-bottom: 8px; }
 }
 
 /* ---------- filters of the list pages (public/js/filters.js): unchanged on a computer, a drawer on a phone ---------- */
